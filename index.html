@@ -280,10 +280,12 @@
       <input type="file" id="fileInput" accept="image/*">
       <div class="upload-icon">📸</div>
       <h3>Tocá aquí para subir tu foto</h3>
-      <p>JPG, PNG o HEIC · Máx. 10MB</p>
+      <p>JPG, PNG o la foto de tu celular</p>
       <img id="preview-img" src="" alt="">
       <div class="change-btn" onclick="resetUpload()">🔄 Cambiar</div>
     </div>
+
+    <div class="error-box" id="fotoError" role="alert" style="margin-top:14px"></div>
 
     <button class="btn btn-main" id="btnNext1" onclick="goP2()" disabled style="margin-top:20px">Continuar →</button>
 
@@ -298,29 +300,29 @@
 
     <div class="section-label">¿Qué estás vendiendo?</div>
     <div class="cards-grid" id="tipoGrid">
-      <div class="c-card sel" onclick="selCard(this,'tipo','ropa o prenda de vestir')"><div class="ci">👗</div><div class="ct">Ropa / Moda</div><div class="cs">Prendas y accesorios</div></div>
-      <div class="c-card" onclick="selCard(this,'tipo','producto de belleza o skincare')"><div class="ci">✨</div><div class="ct">Belleza</div><div class="cs">Skincare, maquillaje</div></div>
-      <div class="c-card" onclick="selCard(this,'tipo','comida o producto alimenticio')"><div class="ci">🍽️</div><div class="ct">Alimentos</div><div class="cs">Comida, bebidas</div></div>
-      <div class="c-card" onclick="selCard(this,'tipo','producto para el hogar')"><div class="ci">🏠</div><div class="ct">Hogar</div><div class="cs">Decoración, utensilios</div></div>
-      <div class="c-card" onclick="selCard(this,'tipo','producto tecnológico o gadget')"><div class="ci">📱</div><div class="ct">Tecnología</div><div class="cs">Gadgets, accesorios</div></div>
-      <div class="c-card" onclick="selCard(this,'tipo','producto handmade o artesanal')"><div class="ci">🎨</div><div class="ct">Artesanal</div><div class="cs">Hecho a mano</div></div>
+      <div class="c-card sel" onclick="selCard(this,'tipo','ropa')"><div class="ci">👗</div><div class="ct">Ropa / Moda</div><div class="cs">Prendas y accesorios</div></div>
+      <div class="c-card" onclick="selCard(this,'tipo','belleza')"><div class="ci">✨</div><div class="ct">Belleza</div><div class="cs">Skincare, maquillaje</div></div>
+      <div class="c-card" onclick="selCard(this,'tipo','alimentos')"><div class="ci">🍽️</div><div class="ct">Alimentos</div><div class="cs">Comida, bebidas</div></div>
+      <div class="c-card" onclick="selCard(this,'tipo','hogar')"><div class="ci">🏠</div><div class="ct">Hogar</div><div class="cs">Decoración, utensilios</div></div>
+      <div class="c-card" onclick="selCard(this,'tipo','tecnologia')"><div class="ci">📱</div><div class="ct">Tecnología</div><div class="cs">Gadgets, accesorios</div></div>
+      <div class="c-card" onclick="selCard(this,'tipo','artesanal')"><div class="ci">🎨</div><div class="ct">Artesanal</div><div class="cs">Hecho a mano</div></div>
     </div>
 
     <div class="section-label">Red social</div>
     <div class="chips-row" id="redRow">
-      <div class="chip sel" onclick="selChip(this,'red','Instagram')" data-val="Instagram">📸 Instagram</div>
-      <div class="chip" onclick="selChip(this,'red','Facebook')" data-val="Facebook">📘 Facebook</div>
-      <div class="chip" onclick="selChip(this,'red','WhatsApp')" data-val="WhatsApp">💬 WhatsApp</div>
-      <div class="chip" onclick="selChip(this,'red','TikTok')" data-val="TikTok">🎵 TikTok</div>
+      <div class="chip sel" onclick="selChip(this,'red','instagram')" data-val="Instagram">📸 Instagram</div>
+      <div class="chip" onclick="selChip(this,'red','facebook')" data-val="Facebook">📘 Facebook</div>
+      <div class="chip" onclick="selChip(this,'red','whatsapp')" data-val="WhatsApp">💬 WhatsApp</div>
+      <div class="chip" onclick="selChip(this,'red','tiktok')" data-val="TikTok">🎵 TikTok</div>
     </div>
 
     <div class="section-label">Tono del anuncio</div>
     <div class="chips-row" id="toneRow">
-      <div class="chip sel" onclick="selChip(this,'tono','emotivo y aspiracional')" data-val="emotivo">💕 Emotivo</div>
-      <div class="chip" onclick="selChip(this,'tono','urgente con oferta limitada')" data-val="urgente">🔥 Urgente</div>
-      <div class="chip" onclick="selChip(this,'tono','elegante y premium')" data-val="elegante">👑 Premium</div>
-      <div class="chip" onclick="selChip(this,'tono','directo y persuasivo')" data-val="directo">⚡ Directo</div>
-      <div class="chip" onclick="selChip(this,'tono','divertido y cercano')" data-val="divertido">😄 Divertido</div>
+      <div class="chip sel" onclick="selChip(this,'tono','emotivo')" data-val="emotivo">💕 Emotivo</div>
+      <div class="chip" onclick="selChip(this,'tono','urgente')" data-val="urgente">🔥 Urgente</div>
+      <div class="chip" onclick="selChip(this,'tono','premium')" data-val="elegante">👑 Premium</div>
+      <div class="chip" onclick="selChip(this,'tono','directo')" data-val="directo">⚡ Directo</div>
+      <div class="chip" onclick="selChip(this,'tono','divertido')" data-val="divertido">😄 Divertido</div>
     </div>
 
     <div class="section-label">Datos del producto</div>
@@ -329,16 +331,16 @@
         <span class="f-label">💰 Precio</span>
         <div class="f-wrap">
           <span class="f-prefix">$</span>
-          <input type="text" class="fi pfx" id="precioInput" placeholder="29.99">
+          <input type="text" class="fi pfx" id="precioInput" maxlength="30" placeholder="29.99">
         </div>
       </div>
       <div class="input-group">
         <span class="f-label">📱 WhatsApp</span>
-        <input type="tel" class="fi" id="waInput" placeholder="+54 9 11...">
+        <input type="tel" class="fi" id="waInput" maxlength="30" placeholder="+54 9 11...">
       </div>
       <div class="input-group full">
         <span class="f-label">✍️ Algo más a destacar (opcional)</span>
-        <textarea class="fi" id="extraInput" rows="2" placeholder="Ej: envío gratis, colores disponibles, tallas, oferta..."></textarea>
+        <textarea class="fi" id="extraInput" rows="2" maxlength="300" placeholder="Ej: envío gratis, colores disponibles, tallas, oferta..."></textarea>
       </div>
     </div>
 
@@ -361,6 +363,19 @@
     </div>
   </div>
 
+  <!-- PANEL ERROR -->
+  <div class="panel" id="panelError">
+    <div class="result-hero" role="alert">
+      <div class="emoji">😕</div>
+      <h2>No pudimos crear tu anuncio</h2>
+      <p id="errMsg"></p>
+    </div>
+    <div class="tip-pill">Tu foto y tus datos siguen guardados. No hace falta cargarlos de nuevo.</div>
+    <button class="btn btn-main" id="btnRetry" onclick="goP3()">🔄 Reintentar</button>
+    <button class="btn btn-ghost" onclick="showP(2)">← Cambiar los datos</button>
+    <button class="btn btn-ghost" onclick="showP(1)">📸 Cambiar la foto</button>
+  </div>
+
   <!-- PANEL 4 RESULT -->
   <div class="panel" id="panel4">
     <div class="result-hero">
@@ -370,7 +385,6 @@
     </div>
 
     <img id="photo-result" src="" alt="">
-    <div class="error-box" id="errBox"></div>
 
     <div id="adOutput">
       <div class="ad-block">
@@ -412,26 +426,66 @@
 </main>
 
 <script>
-const st = { img64:null, imgType:null, tipo:'ropa o prenda de vestir', red:'Instagram', tono:'emotivo y aspiracional', precio:'', wa:'', extra:'' };
+const st = { img64:null, tipo:'ropa', red:'instagram', tono:'emotivo', precio:'', wa:'', extra:'' };
 
-// Upload
-document.getElementById('fileInput').addEventListener('change', e => {
+// Foto: se achica antes de enviarla, porque el servidor no acepta pedidos de más de 6 MB
+const LADO_MAX = 1568;
+const PESO_MAX = 3500000; // caracteres en base64
+let fotoTurno = 0;
+
+function abrirImagen(file) {
+  return new Promise((ok, mal) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => { URL.revokeObjectURL(url); ok(img); };
+    img.onerror = () => { URL.revokeObjectURL(url); mal(new Error('imagen ilegible')); };
+    img.src = url;
+  });
+}
+
+async function comprimirFoto(file) {
+  const img = await abrirImagen(file);
+  let escala = Math.min(1, LADO_MAX / Math.max(img.naturalWidth, img.naturalHeight));
+  for (let intento = 0; intento < 4; intento++) {
+    const c = document.createElement('canvas');
+    c.width = Math.max(1, Math.round(img.naturalWidth * escala));
+    c.height = Math.max(1, Math.round(img.naturalHeight * escala));
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = '#fff'; // los PNG transparentes quedarían con fondo negro
+    ctx.fillRect(0, 0, c.width, c.height);
+    ctx.drawImage(img, 0, 0, c.width, c.height);
+    const url = c.toDataURL('image/jpeg', 0.85);
+    if (url.startsWith('data:image/jpeg') && url.length <= PESO_MAX) return url;
+    escala *= 0.7;
+  }
+  throw new Error('no se pudo comprimir');
+}
+
+document.getElementById('fileInput').addEventListener('change', async e => {
   const f = e.target.files[0]; if(!f) return;
-  const r = new FileReader();
-  r.onload = ev => {
-    const res = ev.target.result;
-    st.img64 = res.split(',')[1]; st.imgType = f.type;
-    document.getElementById('preview-img').src = res;
+  const turno = ++fotoTurno;
+  const aviso = document.getElementById('fotoError');
+  aviso.style.display = 'none';
+  try {
+    const url = await comprimirFoto(f);
+    if (turno !== fotoTurno) return; // eligió otra foto mientras tanto
+    st.img64 = url.split(',')[1];
+    document.getElementById('preview-img').src = url;
     document.getElementById('preview-img').style.display = 'block';
     document.getElementById('uploadZone').classList.add('has-img');
     document.getElementById('btnNext1').disabled = false;
-  };
-  r.readAsDataURL(f);
+  } catch {
+    if (turno !== fotoTurno) return;
+    resetUpload();
+    aviso.textContent = 'No pudimos abrir esa foto. Probá con otra en JPG o PNG, o sacale una captura de pantalla y subí la captura.';
+    aviso.style.display = 'block';
+  }
 });
 
 function resetUpload() {
+  fotoTurno++;
   st.img64=null; document.getElementById('fileInput').value='';
-  document.getElementById('preview-img').src=''; document.getElementById('preview-img').style.display='none';
+  document.getElementById('preview-img').removeAttribute('src'); document.getElementById('preview-img').style.display='none';
   document.getElementById('uploadZone').classList.remove('has-img');
   document.getElementById('btnNext1').disabled=true;
 }
@@ -447,8 +501,8 @@ function setStep(n) {
 }
 function showP(n) {
   document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
-  document.getElementById('panel'+n).classList.add('active');
-  setStep(n); window.scrollTo({top:0,behavior:'smooth'});
+  document.getElementById(n==='Error' ? 'panelError' : 'panel'+n).classList.add('active');
+  setStep(n==='Error' ? 3 : n); window.scrollTo({top:0,behavior:'smooth'});
 }
 
 function goP2() {
@@ -467,75 +521,55 @@ function selChip(el, key, val) {
 }
 
 // Generate
+class ErrorAnuncio extends Error {
+  constructor(mensaje, reintentable = true) { super(mensaje); this.reintentable = reintentable; }
+}
+
 async function goP3() {
-  st.precio = document.getElementById('precioInput').value;
+  st.precio = document.getElementById('precioInput').value.trim();
   st.wa = document.getElementById('waInput').value.replace(/\D/g,'');
-  st.extra = document.getElementById('extraInput').value;
-  showP(3); animateSteps();
+  st.extra = document.getElementById('extraInput').value.trim();
+  showP(3);
+  const frenar = animateSteps();
   try {
-    const ad = await callAI();
-    showResult(ad);
-  } catch(e) { showError(e.message); }
+    showResult(await pedirAnuncio());
+  } catch(e) {
+    if (!(e instanceof ErrorAnuncio)) console.error(e);
+    showError(e instanceof ErrorAnuncio ? e : new ErrorAnuncio('Algo salió mal. Probá de nuevo en un momento.'));
+  } finally { frenar(); }
 }
 
 function animateSteps() {
   const ids=['ls1','ls2','ls3','ls4'], delays=[0,2200,4800,7500];
-  ids.forEach((id,i) => {
-    setTimeout(()=>{
-      ids.forEach(s=>document.getElementById(s).classList.remove('active'));
-      document.getElementById(id).classList.add('active');
-      if(i>0) document.getElementById(ids[i-1]).classList.add('done');
-    }, delays[i]);
-  });
+  ids.forEach(id=>document.getElementById(id).classList.remove('active','done'));
+  const timers = ids.map((id,i) => setTimeout(()=>{
+    ids.forEach(s=>document.getElementById(s).classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    if(i>0) document.getElementById(ids[i-1]).classList.add('done');
+  }, delays[i]));
+  return () => timers.forEach(clearTimeout);
 }
 
-async function callAI() {
-  const prompt = `Sos un experto en marketing digital y copywriting para redes sociales latinoamericanas.
-
-Analizá la imagen del producto y creá un anuncio publicitario de alto impacto con esta información:
-- Categoría: ${st.tipo}
-- Red social: ${st.red}
-- Tono: ${st.tono}
-- Precio: ${st.precio ? '$'+st.precio : 'no especificado'}
-- WhatsApp: ${st.wa || 'no especificado'}
-- Info extra: ${st.extra || 'ninguna'}
-
-Instrucciones:
-- Escribí en español neutro latinoamericano
-- Usá emojis estratégicamente (no exageres)
-- El texto debe ser persuasivo, específico al producto de la imagen
-- Si hay precio, incluidlo de forma atractiva
-- Si hay WhatsApp, el CTA debe invitar a escribir ahí
-- Generá 8 hashtags relevantes y específicos al producto
-
-Respondé ÚNICAMENTE con JSON válido (sin markdown, sin backticks):
-{
-  "texto": "texto principal del anuncio (mínimo 5 líneas impactantes)",
-  "cta": "llamada a la acción corta y directa",
-  "hashtags": ["tag1","tag2","tag3","tag4","tag5","tag6","tag7","tag8"],
-  "tip": "consejo breve sobre cuándo y cómo publicar este anuncio para mejores resultados"
-}`;
-
-  const res = await fetch("/.netlify/functions/claude-proxy", {
-    method:"POST",
-    headers:{"Content-Type":"application/json"},
-    body:JSON.stringify({
-      model:"claude-sonnet-4-5",
-      max_tokens:1000,
-      messages:[{
-        role:"user",
-        content:[
-          {type:"image",source:{type:"base64",media_type:st.imgType,data:st.img64}},
-          {type:"text",text:prompt}
-        ]
-      }]
-    })
-  });
-  if(!res.ok) throw new Error('Error API: '+res.status);
-  const data = await res.json();
-  if (!data || !data.content) throw new Error('Respuesta inválida: ' + JSON.stringify(data));
-  const raw = data.content.map(b=>b.text||'').join('');
-  return JSON.parse(raw.replace(/```json|```/g,'').trim());
+async function pedirAnuncio() {
+  let res;
+  try {
+    res = await fetch('/api/generar-anuncio', {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        foto:st.img64, tipo:st.tipo, red:st.red, tono:st.tono,
+        precio:st.precio, whatsapp:st.wa, extra:st.extra
+      })
+    });
+  } catch {
+    throw new ErrorAnuncio('No hay conexión con VendIA. Revisá tu internet y probá de nuevo.');
+  }
+  const data = await res.json().catch(() => null);
+  if (res.ok && data && data.texto) return data;
+  if (data && data.error) throw new ErrorAnuncio(data.error, data.reintentable);
+  if (res.status === 429) throw new ErrorAnuncio('Hiciste muchos anuncios seguidos. Esperá un minuto y probá de nuevo.');
+  if (res.status === 413) throw new ErrorAnuncio('La foto es demasiado pesada. Probá con otra más liviana.', false);
+  throw new ErrorAnuncio('VendIA no pudo responder. Probá de nuevo en un momento.');
 }
 
 function showResult(ad) {
@@ -552,27 +586,25 @@ function showResult(ad) {
   ad.hashtags.forEach(t => {
     const span = document.createElement('span');
     span.className='tag';
-    span.textContent = t.startsWith('#') ? t : '#'+t;
+    span.textContent = t;
     tagsWrap.appendChild(span);
   });
 
+  const btn = document.getElementById('waBtn');
+  btn.style.display = 'none';
   if(st.wa) {
-    const full = `${ad.texto}\n\n${ad.cta}\n\n${ad.hashtags.map(t=>t.startsWith('#')?t:'#'+t).join(' ')}`;
-    const btn = document.getElementById('waBtn');
+    const full = `${ad.texto}\n\n${ad.cta}\n\n${ad.hashtags.join(' ')}`;
     btn.href = `https://wa.me/${st.wa}?text=${encodeURIComponent(full)}`;
     btn.style.display = 'flex';
   }
 
-  document.getElementById('adOutput').style.display='block';
-  document.getElementById('errBox').style.display='none';
   showP(4);
 }
 
-function showError(msg) {
-  document.getElementById('adOutput').style.display='none';
-  const eb=document.getElementById('errBox');
-  eb.style.display='block'; eb.textContent='⚠️ '+msg;
-  showP(4);
+function showError(err) {
+  document.getElementById('errMsg').textContent = err.message;
+  document.getElementById('btnRetry').style.display = err.reintentable ? 'block' : 'none';
+  showP('Error');
 }
 
 async function copyS(id, btn) {
@@ -589,8 +621,6 @@ async function copyTags(btn) {
 
 function restart() {
   resetUpload();
-  document.getElementById('adOutput').style.display='block';
-  document.getElementById('errBox').style.display='none';
   document.getElementById('photo-result').style.display='none';
   document.getElementById('waBtn').style.display='none';
   document.getElementById('extraInput').value='';
